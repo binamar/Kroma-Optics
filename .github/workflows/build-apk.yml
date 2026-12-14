@@ -7,9 +7,12 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
-    name: Build Debug & Release APK
+    name: Build APK and publish release
     runs-on: ubuntu-latest
 
     steps:
@@ -37,3 +40,14 @@ jobs:
           name: kroma-optics-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk KromaOptics.apk
+          gh release create "v1.0.0-build.${{ github.run_number }}" KromaOptics.apk \
+            --target "${{ github.sha }}" \
+            --title "Kroma Optics 1.0.0 (build ${{ github.run_number }})" \
+            --notes "Debug-signed APK for Android 8.0 and later."
