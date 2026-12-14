@@ -1,0 +1,6 @@
+{
+  "name": "Kroma Optics",
+  "description": "Experimental computational camera studio with real-time optical physics and temporal WebGL filters.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
